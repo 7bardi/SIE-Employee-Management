@@ -1,0 +1,37 @@
+# .NET build output
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+*.userprefs
+
+# Local configuration and secrets
+**/appsettings.json
+**/appsettings.Development.json
+**/appsettings.*.local.json
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+
+# Frontend dependencies and generated output
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+
+# Local database exports / dumps
+database/*.sql
+*.dump
+*.bak
+
+# Logs and OS files
+*.log
+Thumbs.db
+.DS_Store
+
+# Local tooling
+.tools/
+tools/node/

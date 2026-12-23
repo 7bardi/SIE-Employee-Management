@@ -1,155 +1,141 @@
-# SIE – Employee Management System
+# SIE — Employee Management System
 
-A web-based Employee Management System developed to simplify employee administration and improve internal management processes.
+A full-stack employee management web application built with Angular, ASP.NET Core Web API, Entity Framework Core, and MySQL.
 
-## 📌 Project Overview
+> **Portfolio demo:** This project was developed as an end-of-training internship project in the textile-manufacturing sector in Ksar Hellal, Tunisia. The public repository contains fictional demo identities and sample records only. It does not contain production employee records or production database exports.
 
-SIE (Système d'Intégration des Employés) is a web application designed to centralize employee information and provide an organized environment for managing employee-related operations.
+## Overview
 
-The application follows a client-server architecture, with an Angular frontend, an ASP.NET Core Web API backend, and a MySQL database.
+SIE (Système d'Intégration des Employés) is designed to centralize employee administration and support internal team workflows, task assignment, team management, and employee onboarding.
 
-## ✨ Main Features
+The project was developed in the context of an internship at **SITEX**, a textile manufacturer based in **Ksar Hellal, Tunisia**, in the Sahel region.
 
-- Secure user authentication.
-- JWT-based authentication.
-- Role-Based Access Control (RBAC).
-- User roles: Admin, Responsable, and Employé.
-- Employee management.
-- Centralized employee information.
-- Web-based administrative interface.
+## Features
 
-## 🛠️ Technologies Used
+- JWT-based authentication and role-based access control (RBAC).
+- Three application roles: **Admin**, **Manager / Responsable**, and **Employee**.
+- Employee and department management.
+- Dashboard with operational summaries.
+- Team and reporting-line management.
+- Task creation, assignment, and progress tracking.
+- Employee onboarding steps and progress tracking.
+- French, English, and Arabic interface support, including RTL layout.
+- API validation, centralized error handling, CORS configuration, and login rate limiting.
 
-### Frontend
-- Angular
-- TypeScript
-- HTML5
-- SCSS
+## Demo Accounts
 
-### Backend
-- ASP.NET Core Web API (.NET 8)
-- Entity Framework Core 8
-- Pomelo MySQL Provider
+The application seeds fictional accounts in the local Development environment. Use these credentials after completing the setup below:
 
-### Database
-- MySQL
+| Role | Email | Password |
+|---|---|---|
+| Administrator | `admin@example.com` | `Demo@12345!` |
+| Responsable / Manager | `manager@example.com` | `Demo@12345!` |
+| Employee | `employee@example.com` | `Demo@12345!` |
 
-### Security
-- JWT Bearer Authentication
-- PBKDF2 Password Hashing
-- Role-Based Access Control
+Additional sample accounts are also created for a second manager and several employees.
 
-## 🏗️ Project Architecture
+**Important:** These credentials are intentionally public and are only for the fictional local demo database. Never use them in production or with real employee information.
 
-The project is organized into two main parts:
+## Technology Stack
 
-- `frontend/sie-frontend` – Angular frontend application.
-- `backend` – ASP.NET Core Web API application.
+| Layer | Technologies |
+|---|---|
+| Frontend | Angular 17, TypeScript, HTML5, SCSS |
+| Backend | ASP.NET Core 8 Web API, C# |
+| Data access | Entity Framework Core 8, Pomelo |
+| Database | MySQL 8 |
+| Authentication | JWT Bearer, ASP.NET Core password hashing |
+| API documentation | Swagger / OpenAPI |
 
-The backend communicates with the MySQL database through Entity Framework Core.
+## Project Structure
 
-## 🚀 Getting Started
+```text
+.
+├── backend/
+│   └── SIE.Api/              # ASP.NET Core Web API
+├── frontend/
+│   └── sie-frontend/         # Angular application
+├── .config/                  # Local .NET tool manifest
+├── .gitignore
+└── README.md
+```
 
-### Prerequisites
-
-Make sure you have installed:
+## Prerequisites
 
 - .NET 8 SDK
 - Node.js and npm
-- Angular CLI
-- MySQL Server
+- MySQL 8
+- .NET Entity Framework CLI (the repository includes a local tool manifest)
+
+## Getting Started
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/SIE-Employee-Management-System.git
+git clone https://github.com/7bardi/SIE-Employee-Management.git
+cd SIE-Employee-Management
 ```
 
-```bash
-cd SIE-Employee-Management-System
+### 2. Configure the backend
+
+Create a MySQL database for local development, then copy the example configuration:
+
+```powershell
+Copy-Item backend/SIE.Api/appsettings.example.json backend/SIE.Api/appsettings.json
 ```
 
-### 2. Configure the database
+Edit the local `appsettings.json` with your own MySQL connection details and a unique JWT signing key. This local file is intentionally excluded from Git.
 
-Create a MySQL database for the application.
+### 3. Restore the .NET tools
 
-Update the backend database connection string using your own local configuration.
-
-**Important:** Never commit database passwords or private credentials.
-
-### 3. Run the backend
-
-Navigate to the ASP.NET Core backend project directory:
+From the repository root:
 
 ```bash
-cd backend
+dotnet tool restore
 ```
 
-Restore dependencies:
+### 4. Apply database migrations
 
 ```bash
-dotnet restore
-```
-
-Apply Entity Framework migrations:
-
-```bash
+cd backend/SIE.Api
 dotnet ef database update
 ```
 
-Run the API:
+### 5. Run the backend
 
 ```bash
 dotnet run
 ```
 
-### 4. Run the frontend
+The API is configured for local development at `http://localhost:5000`. Swagger is available at `http://localhost:5000/swagger`.
 
-Open another terminal:
+### 6. Run the frontend
+
+Open a second terminal:
 
 ```bash
 cd frontend/sie-frontend
+npm ci
+npm start
 ```
 
-Install dependencies:
+Open `http://localhost:4200` in your browser.
 
-```bash
-npm install
-```
+## Demo Data and Security
 
-Start the Angular application:
+- Demo users, departments, tasks, and onboarding records are fictional and seeded only in Development.
+- Demo passwords are hashed by the ASP.NET Core password hasher before being stored.
+- Local `appsettings.json`, environment files, build output, dependency folders, and SQL database exports are excluded from this repository.
+- Never add real credentials, API keys, production data, or private company documents.
+- Do not deploy the demo configuration or public demo credentials to a production environment.
 
-```bash
-ng serve
-```
+## Author
 
-Open the application in your browser:
+**Hamza Gaddab**  
+GitHub: [@7bardi](https://github.com/7bardi)
 
-```text
-http://localhost:4200
-```
+## License
 
-**Note:** Adjust the backend directory and configuration commands according to the final repository structure.
+This repository is shared as a portfolio and educational showcase. No license for reuse or redistribution is granted unless the author adds an explicit license.
 
-## 📷 Screenshots
-
-Screenshots of the application will be added here.
-
-- Login Page
-- Admin Dashboard
-- Employee Management Interface
-- User Management Interface
-
-## 👨‍💻 Project Information
-
-**Project:** SIE – Système d'Intégration des Employés
-
-**Type:** Web Application
-
-**Development:** Frontend & Backend
-
-**Purpose:** Employee management and administrative operations.
-
-## 📄 License
-
-This project is shared for portfolio and educational purposes. No license for reuse or redistribution is granted unless explicitly specified by the author.
+[executed on device: DESKTOP-TD8JMQT (865db633-f4e4-46e9-802f-9f8111e52dd4)]
