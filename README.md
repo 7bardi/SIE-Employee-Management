@@ -1,5 +1,3 @@
-# SIE-Employee-Management
-A web-based Employee Management System built with Angular, ASP.NET Core Web API, and MySQL, featuring secure authentication, role-based access control, and employee management.
 # SIE – Employee Management System
 
 A web-based Employee Management System developed to simplify employee administration and improve internal management processes.
